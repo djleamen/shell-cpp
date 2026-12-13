@@ -6,6 +6,7 @@
 
 #include <array>
 #include <string>
+#include <string_view>
 #include <vector>
 #include <map>
 #include <sys/types.h>
@@ -47,14 +48,13 @@ std::map<std::string, std::string, std::less<>>& shell_variables();
 extern const std::array<const char*, 10> builtin_commands;
 
 /**
- * @brief Expands $VAR and ${VAR} references in-place for every element of
- *        @p args.  Non-program arguments that expand to an empty string
- *        (i.e. an unset variable with no surrounding text) are dropped.
- *        args[0] (the program name) is never removed.
+ * @brief Returns the value of a variable for $NAME / ${NAME} expansion:
+ *        a shell variable set with declare, else the environment variable of
+ *        that name, else the empty string.
  *
- * @param[in,out] args  Token list to expand; modified in place.
+ * @param[in] name  Variable name without the leading '$'.
  */
-void expandArgs(std::vector<std::string>& args);
+std::string lookupVariable(std::string_view name);
 
 /**
  * @brief Strictly parses a builtin's integer argument: the whole string must

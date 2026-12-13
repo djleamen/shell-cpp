@@ -197,12 +197,12 @@ static void runCd(const vector<string>& args) {
       path = (path == "~") ? home : home + path.substr(1);
     }
   }
-  if (chdir(path.c_str()) != 0) cout << "cd: " << path << ": No such file or directory" << endl;
+  if (chdir(path.c_str()) != 0) cerr << "cd: " << path << ": No such file or directory" << endl;
 }
 
 static void runBackground(const string& program, const vector<string>& args, const string& command) {
   string path = findInPath(program);
-  if (path.empty()) { cout << program << ": command not found" << endl; return; }
+  if (path.empty()) { cerr << program << ": command not found" << endl; return; }
   pid_t pid = fork();
   if (pid == 0) {
     vector<vector<char>> argv_storage;
@@ -271,12 +271,10 @@ static bool processCommand(const string& command) {
   if (!args.empty() && args.back() == "&") {
     args.pop_back();
     if (args.empty()) return false;
-    expandArgs(args);
     runBackground(args[0], args, command);
     return false;
   }
 
-  expandArgs(args);
   string program = args[0];
 
   int saved_stdout = -1;
@@ -298,7 +296,7 @@ static bool processCommand(const string& command) {
                     cmd_info.has_error_redirect ? cmd_info.error_file : "",
                     cmd_info.is_error_append);
     } else {
-      cout << program << ": command not found" << endl;
+      cerr << program << ": command not found" << endl;
     }
   }
   restoreBuiltinRedirects(saved_stdout, redirect_fd, saved_stderr, error_redirect_fd);

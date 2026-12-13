@@ -81,7 +81,7 @@ static void builtinCd(const vector<string>& args) {
     }
   }
   if (chdir(path.c_str()) != 0) {
-    cout << "cd: " << path << ": No such file or directory" << endl;
+    cerr << "cd: " << path << ": No such file or directory" << endl;
   }
 }
 
